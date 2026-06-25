@@ -53,7 +53,7 @@ function Navigation() {
 
 function App() {
   return (
-    <Router>
+    <Router basename="/Invoice">
       <div className="min-h-screen bg-mesh relative overflow-x-hidden">
         {/* Glow Blobs */}
         <div className="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-brand/5 blur-[120px] pointer-events-none" />

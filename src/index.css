@@ -1,0 +1,163 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-navy text-white font-sans antialiased selection:bg-brand/30 selection:text-brand-light;
+    background-attachment: fixed;
+  }
+
+  /* Custom glass scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgba(11, 16, 38, 0.5);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(47, 140, 255, 0.25);
+    border-radius: 9999px;
+    border: 2px solid rgba(11, 16, 38, 0.5);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(47, 140, 255, 0.45);
+  }
+}
+
+@layer utilities {
+  .bg-mesh {
+    background: radial-gradient(circle at 10% 20%, rgba(47, 140, 255, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(90, 169, 255, 0.1) 0%, transparent 40%),
+                #0B1026;
+  }
+
+  .glass-panel {
+    @apply bg-navy-light/45 backdrop-blur-xl border border-gray-800/80 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)] hover:border-gray-700/60 transition-all duration-300;
+  }
+
+  .glass-panel-active {
+    @apply bg-navy-light/65 backdrop-blur-xl border border-brand/40 shadow-[0_8px_32px_0_rgba(47,140,255,0.15)] transition-all duration-300;
+  }
+
+  .input-premium {
+    @apply w-full bg-navy/60 border border-gray-800 rounded-lg px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-brand/50 focus:border-transparent focus:bg-navy/85 hover:border-gray-700/80 transition-all duration-200;
+  }
+
+  .btn-premium {
+    @apply active:scale-95 transition-all duration-200 select-none;
+  }
+
+  .print-only {
+    @apply hidden;
+  }
+  
+  @media print {
+    .no-print {
+      @apply !hidden;
+    }
+    
+    .print-only {
+      @apply block;
+    }
+    
+    body {
+      @apply bg-white text-gray-900;
+      background-image: none !important;
+    }
+    
+    /* Hide navigation and all website controls when printing */
+    nav,
+    button,
+    .no-print {
+      display: none !important;
+    }
+    
+    /* Ensure only the invoice shows when printing */
+    body > *:not([data-printable]) {
+      display: none !important;
+    }
+    
+    /* Make invoice take full page */
+    [data-printable] {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+    }
+    
+    /* Remove backgrounds and shadows for print */
+    * {
+      box-shadow: none !important;
+      text-shadow: none !important;
+    }
+    
+    /* Ensure A4 sizing */
+    @page {
+      size: A4;
+      margin: 0;
+    }
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-in {
+  animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Toast alert entry keyframe */
+.animate-toast-in {
+  animation: toastIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(-24px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Disable spinners (up/down arrows) on number inputs globally */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type=number] {
+  -moz-appearance: textfield;
+}
